@@ -2,7 +2,7 @@
 using FinalProject_ITI.Models;
 using FinalProject_ITI.Repositories.Implementations;
 using FinalProject_ITI.Repositories.Interfaces;
-using FinalProject_ITI.Services;
+//using FinalProject_ITI.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -19,7 +19,7 @@ public class Program
     public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
-        builder.Services.AddScoped<EmbeddingService>();
+        //builder.Services.AddScoped<EmbeddingService>();
         StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
 
         builder.Services.AddDbContext<ITIContext>(options =>
@@ -85,17 +85,17 @@ public class Program
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
-        builder.Services.AddHttpClient<ChatService>(); // ????? ??????
+        //builder.Services.AddHttpClient<ChatService>(); // ????? ??????
 
-        builder.Services.AddSingleton<GoogleAI>(sp =>
-        {
-            var cfg = sp.GetRequiredService<IConfiguration>();
-            var key = cfg["Gemini:ApiKey"];
-            if (string.IsNullOrEmpty(key))
-                throw new InvalidOperationException("Gemini API Key not configured. Set Gemini:ApiKey in config or env.");
-            return new GoogleAI(key);
-        });
-        builder.Services.AddScoped<EmbeddingService>();
+        //builder.Services.AddSingleton<GoogleAI>(sp =>
+        //{
+        //    var cfg = sp.GetRequiredService<IConfiguration>();
+        //    var key = cfg["Gemini:ApiKey"];
+        //    if (string.IsNullOrEmpty(key))
+        //        throw new InvalidOperationException("Gemini API Key not configured. Set Gemini:ApiKey in config or env.");
+        //    return new GoogleAI(key);
+        //});
+        //builder.Services.AddScoped<EmbeddingService>();
 
         var app = builder.Build();
 
